@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rantai Kata — Game Rantai Kata Indonesia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Layar start -->
+  <section id="screen-start" class="screen">
+    <p class="kicker">GAME KATA &middot; 90 DETIK &middot; BAHASA INDONESIA</p>
+    <h1 class="title">RANTAI<br>KATA</h1>
+    <p class="tagline">Sambung kata demi kata. Huruf terakhir kata
+      sebelumnya jadi huruf awal kata berikutnya.</p>
+    <div class="start-actions">
+      <button id="btn-start" class="btn btn-primary" type="button">Mulai Main</button>
+      <button id="btn-howto" class="btn btn-ghost" type="button">Cara Main</button>
+    </div>
+    <div id="howto" class="howto" hidden>
+      <h2>Cara Main</h2>
+      <ol>
+        <li>Ketik sebuah kata Indonesia, lalu tekan <b>Enter</b> atau tombol <b>Kirim</b>.</li>
+        <li>Kata berikutnya <b>wajib diawali huruf terakhir</b> kata sebelumnya.
+          Contoh: <b>kucing</b> &rarr; <b>gajah</b> &rarr; <b>harimau</b> &rarr; <b>ular</b>.</li>
+        <li>Kata minimal 3 huruf, harus ada di kamus bawaan, dan belum pernah dipakai di ronde ini.</li>
+        <li>Skor: panjang kata &times; 10. Rantai 3 kata beruntun atau lebih memberi bonus kombo.</li>
+        <li>Kata salah memutus kombo — tapi tidak mengurangi waktu. Ronde berakhir saat timer 90 detik habis.</li>
+      </ol>
+      <p class="howto-note">Kontrol: ketik di kolom kata, <b>Enter</b> untuk mengirim,
+        klik <b>Main Lagi</b> untuk ronde baru. Semua berjalan lokal, tanpa jaringan.</p>
+    </div>
+    <p class="example">Contoh rantai: <b>kucing &rarr; gajah &rarr; harimau &rarr; ular &rarr; rusa</b></p>
+  </section>
+
+  <!-- Layar main -->
+  <section id="screen-play" class="screen" hidden>
+    <header class="hud">
+      <div class="hud-box"><span class="hud-label">WAKTU</span><span id="timer" class="hud-value">90</span></div>
+      <div class="hud-box"><span class="hud-label">SKOR</span><span id="score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">KOMBO</span><span id="combo" class="hud-value">&times;0</span></div>
+    </header>
+    <div class="target">
+      <span class="target-label">Kata berikutnya harus diawali huruf</span>
+      <span id="target-letter" class="target-letter">?</span>
+      <span id="target-hint" class="target-hint">kata pertama bebas — huruf apa saja</span>
+    </div>
+    <ol id="chain" class="chain" aria-label="Rantai kata"></ol>
+    <p id="feedback" class="feedback" aria-live="polite"></p>
+    <form id="guess-form" class="guess" autocomplete="off">
+      <input id="guess-input" type="text" placeholder="Ketik kata…" maxlength="24"
+        aria-label="Kata tebakan" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button id="btn-submit" class="btn btn-primary" type="submit">Kirim</button>
+    </form>
+    <p class="play-note">Enter untuk mengirim &middot; kata salah memutus kombo &middot;
+      <button id="btn-quit" class="linklike" type="button">Akhiri ronde</button></p>
+  </section>
+
+  <!-- Layar akhir -->
+  <section id="screen-end" class="screen" hidden>
+    <p class="kicker">WAKTU HABIS</p>
+    <h1 class="title small">RONDE SELESAI</h1>
+    <p class="final-score-label">Skor akhir</p>
+    <p id="final-score" class="final-score">0</p>
+    <dl class="stats">
+      <div><dt>Kata terkirim</dt><dd id="stat-words">0</dd></div>
+      <div><dt>Rantai terpanjang</dt><dd id="stat-chain">0 kata</dd></div>
+      <div><dt>Kata terpanjang</dt><dd id="stat-longest">—</dd></div>
+      <div><dt>Kombo terbaik</dt><dd id="stat-combo">×0</dd></div>
+    </dl>
+    <ol id="final-chain" class="chain final" aria-label="Rantai terakhir"></ol>
+    <div class="start-actions">
+      <button id="btn-again" class="btn btn-primary" type="button">Main Lagi</button>
+      <button id="btn-menu" class="btn btn-ghost" type="button">Menu Utama</button>
+    </div>
+  </section>
+
+</div>
+<script src="src/config.js"></script>
+<script src="src/words.js"></script>
+<script src="src/game.js"></script>
+<script src="src/render.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
