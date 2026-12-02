@@ -56,6 +56,11 @@ function wireUp() {
     endRound(RANTAI_STATE, function () { render(RANTAI_STATE); });
   });
   document.getElementById("guess-form").addEventListener("submit", onGuessSubmit);
+  // Enter di kolom kata mengirim tebakan secara eksplisit, jadi permainan
+  // tidak bergantung pada implicit submission form di tiap browser.
+  document.getElementById("guess-input").addEventListener("keydown", function (event) {
+    if (event.key === "Enter") onGuessSubmit(event);
+  });
   wireShortcut();
   render(RANTAI_STATE);
 }

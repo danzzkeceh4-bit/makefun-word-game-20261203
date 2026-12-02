@@ -6,7 +6,7 @@ function el(id) { return document.getElementById(id); }
 /** Menampilkan satu layar, menyembunyikan dua lainnya. */
 function showScreen(name) {
   el("screen-start").hidden = name !== "start";
-  el("screen-play").hidden = name !== "play";
+  el("screen-play").hidden = name !== "playing";
   el("screen-end").hidden = name !== "end";
 }
 

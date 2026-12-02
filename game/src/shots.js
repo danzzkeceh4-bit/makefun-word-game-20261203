@@ -13,12 +13,13 @@
   var PLAY_CHAIN = ["kucing", "gajah", "harimau", "ular"];
   var COMBO_CHAIN = ["sate", "elang", "goreng", "gajah", "harimau", "ular", "rusa"];
 
-  function stageChain(state, words, secondsLeft, feedbackText, feedbackKind) {
+  function stageChain(state, words, secondsLeft) {
     startRound(state, function () {}, function () {});
     words.forEach(function (word) { submitWord(state, word); });
     stopTimer(state);
     state.timeLeft = secondsLeft;
-    state.feedback = { kind: feedbackKind, text: feedbackText };
+    // Feedback dibiarkan seperti yang dihitung submitWord untuk kata terakhir,
+    // supaya angka di screenshot sama dengan skor yang tampil.
     render(state);
   }
 
@@ -30,13 +31,11 @@
       document.getElementById("howto").hidden = false;
       render(state);
     } else if (shot === "play") {
-      stageChain(state, PLAY_CHAIN, 47,
-        "Benar! +40 poin. Kata berikutnya harus diawali huruf \"r\".", "good");
+      stageChain(state, PLAY_CHAIN, 47);
     } else if (shot === "combo") {
-      stageChain(state, COMBO_CHAIN, 32,
-        "Benar! +55 poin (termasuk bonus kombo +15).", "good");
+      stageChain(state, COMBO_CHAIN, 32);
     } else if (shot === "end") {
-      stageChain(state, COMBO_CHAIN, 0, "", "info");
+      stageChain(state, COMBO_CHAIN, 0);
       endRound(state, function () {});
       render(state);
     }
